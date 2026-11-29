@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40e77912_4f4ae69a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 34491
+      },
+      "writtenOn": "2026-11-29T12:24:18Z",
+      "side": 1,
+      "message": "https://github.com/LineageOS/android_device_xiaomi_sm8250-common/blob/ae56501ed9cedbd1a66047e0d3aea9f41a830aec/proprietary-files.txt#L477\n\nhttps://github.com/PixelOS-Devices/android_device_xiaomi_alioth/commit/6dcd20e880f0ad2857de2a44c4f0c521de4f0281",
+      "revId": "e18b31b9c6a791d51616116f50d93d4cbd556001",
+      "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
+    }
+  ]
+}
