@@ -25,6 +25,7 @@ import android.util.Log;
 
 import java.util.List;
 
+import org.lineageos.pad_parts.keyboard.KeyboardUtils;
 import org.lineageos.pad_parts.utils.SettingsUtils;
 
 import static com.android.settingslib.drawer.SwitchesProvider.EXTRA_SWITCH_CHECKED_STATE;
@@ -62,7 +63,18 @@ public class SettingsProvider extends ContentProvider {
 
     private Bundle handleDynamicSummaryCall(String key) {
         String summary = null;
-        if (SettingsUtils.isValidSwitchKey(key)) {
+        if (SettingsUtils.KEYBOARD_ENABLE.equals(key)) {
+            final boolean enabled = SettingsUtils.isSettingEnabled(getContext(), key);
+            if (!enabled) {
+                summary = getContext().getString(R.string.summary_disabled);
+            } else {
+                final boolean connected = KeyboardUtils.isKeyboardConnected();
+                summary = getContext().getString(
+                        connected
+                                ? R.string.keyboard_connected
+                                : R.string.keyboard_disconnected);
+            }
+        } else if (SettingsUtils.isValidSwitchKey(key)) {
             boolean enabled = SettingsUtils.isSettingEnabled(getContext(), key);
             summary = getContext().getString(
                     enabled ? R.string.summary_enabled : R.string.summary_disabled);

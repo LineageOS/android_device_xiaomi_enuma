@@ -77,7 +77,7 @@ public final class SettingsUtils {
         }
     }
 
-    private static void notifySettingChange(Context context, String key) {
+    public static void notifySettingChange(Context context, String key) {
         if (DEBUG) Log.d(TAG, "notifyChange: " + key);
         if (context == null || !isValidSwitchKey(key)) {
             return;

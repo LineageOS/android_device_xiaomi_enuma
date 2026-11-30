@@ -53,7 +53,7 @@ public class KeyboardUtils {
         return result;
     }
 
-    protected static boolean isKeyboardConnected() {
+    public static boolean isKeyboardConnected() {
         boolean result = false;
         try {
             result = IPeripherals.getService().isKeyboardConnected();

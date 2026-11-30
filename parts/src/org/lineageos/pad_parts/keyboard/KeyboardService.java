@@ -10,6 +10,8 @@ import android.content.Intent;
 import android.os.IBinder;
 import android.util.Log;
 
+import org.lineageos.pad_parts.utils.SettingsUtils;
+
 public class KeyboardService extends Service implements KeyboardObserver.KeyboardListener {
 
     private static final String TAG = "KeyboardService";
@@ -56,5 +58,6 @@ public class KeyboardService extends Service implements KeyboardObserver.Keyboar
     @Override
     public void onKeyboardConnected(boolean connected) {
         KeyboardUtils.setShowImeWithHardKeyboard(this, !connected);
+        SettingsUtils.notifySettingChange(this, SettingsUtils.KEYBOARD_ENABLE);
     }
 }
