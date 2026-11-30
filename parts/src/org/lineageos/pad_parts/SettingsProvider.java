@@ -16,136 +16,124 @@
 
 package org.lineageos.pad_parts;
 
-import android.content.ContentProvider;
-import android.content.ContentValues;
-import android.database.Cursor;
-import android.net.Uri;
-import android.os.Bundle;
-import android.util.Log;
+import android.content.Context;
 
+import com.android.settingslib.drawer.DynamicSummary;
+import com.android.settingslib.drawer.EntriesProvider;
+import com.android.settingslib.drawer.EntryController;
+import com.android.settingslib.drawer.ProviderSwitch;
+
+import java.util.ArrayList;
 import java.util.List;
 
 import org.lineageos.pad_parts.keyboard.KeyboardUtils;
 import org.lineageos.pad_parts.utils.SettingsUtils;
 
-import static com.android.settingslib.drawer.SwitchesProvider.EXTRA_SWITCH_CHECKED_STATE;
-import static com.android.settingslib.drawer.SwitchesProvider.METHOD_GET_DYNAMIC_SUMMARY;
-import static com.android.settingslib.drawer.SwitchesProvider.METHOD_IS_CHECKED;
-import static com.android.settingslib.drawer.SwitchesProvider.METHOD_ON_CHECKED_CHANGED;
+public class SettingsProvider extends EntriesProvider {
 
-import static com.android.settingslib.drawer.TileUtils.META_DATA_PREFERENCE_SUMMARY;
-
-public class SettingsProvider extends ContentProvider {
-
-    private static final boolean DEBUG = true;
-    private static final String TAG = "SettingsProvider";
+    private static final String CATEGORY_KEYBOARD =
+            "com.android.settings.category.ia.connect";
+    private static final String CATEGORY_STYLUS =
+            "com.android.settings.category.ia.development";
 
     @Override
-    public Bundle call(String method, String uri, Bundle extras) {
-        final String key = getKeyFromUriStr(uri);
-        if (DEBUG) Log.d(TAG, "method: " + method + " key: " + key + " extras: " + extras);
-        if (method == null || key == null) {
+    protected List<? extends EntryController> createEntryControllers() {
+        final List<EntryController> controllers = new ArrayList<>(2);
+        controllers.add(new KeyboardEntry());
+        controllers.add(new StylusEntry());
+        return controllers;
+    }
+
+    private final class KeyboardEntry extends EntryController
+            implements ProviderSwitch, DynamicSummary {
+
+        @Override
+        public String getKey() {
+            return SettingsUtils.KEYBOARD_ENABLE;
+        }
+
+        @Override
+        protected MetaData getMetaData() {
+            return new MetaData(CATEGORY_KEYBOARD)
+                    .setTitle(R.string.keyboard_title)
+                    .setOrder(3);
+        }
+
+        @Override
+        public boolean isSwitchChecked() {
+            return SettingsUtils.isSettingEnabled(
+                    getContext(), SettingsUtils.KEYBOARD_ENABLE);
+        }
+
+        @Override
+        public boolean onSwitchCheckedChanged(boolean checked) {
+            SettingsUtils.setSettingEnabled(
+                    getContext(), SettingsUtils.KEYBOARD_ENABLE, checked);
+            return true;
+        }
+
+        @Override
+        public String getSwitchErrorMessage(boolean attemptedChecked) {
             return null;
         }
 
-        switch (method) {
-            case METHOD_GET_DYNAMIC_SUMMARY:
-                return handleDynamicSummaryCall(key);
-            case METHOD_IS_CHECKED:
-                return handleIsCheckedCall(key);
-            case METHOD_ON_CHECKED_CHANGED:
-                return handleOnCheckedChangedCall(key, extras);
-            default:
-                Log.w(TAG, "Unsupported method: " + method);
-                return null;
+        @Override
+        public String getDynamicSummary() {
+            final Context context = getContext();
+            final boolean enabled = SettingsUtils.isSettingEnabled(
+                    context, SettingsUtils.KEYBOARD_ENABLE);
+
+            if (!enabled) {
+                return context.getString(R.string.summary_disabled);
+            }
+
+            final boolean connected = KeyboardUtils.isKeyboardConnected();
+            return context.getString(
+                    connected
+                            ? R.string.keyboard_connected
+                            : R.string.keyboard_disconnected);
         }
     }
 
-    private Bundle handleDynamicSummaryCall(String key) {
-        String summary = null;
-        if (SettingsUtils.KEYBOARD_ENABLE.equals(key)) {
-            final boolean enabled = SettingsUtils.isSettingEnabled(getContext(), key);
-            if (!enabled) {
-                summary = getContext().getString(R.string.summary_disabled);
-            } else {
-                final boolean connected = KeyboardUtils.isKeyboardConnected();
-                summary = getContext().getString(
-                        connected
-                                ? R.string.keyboard_connected
-                                : R.string.keyboard_disconnected);
-            }
-        } else if (SettingsUtils.isValidSwitchKey(key)) {
-            boolean enabled = SettingsUtils.isSettingEnabled(getContext(), key);
-            summary = getContext().getString(
+    private final class StylusEntry extends EntryController
+            implements ProviderSwitch, DynamicSummary {
+
+        @Override
+        public String getKey() {
+            return SettingsUtils.COMPATIBLE_STYLUS_ENABLE;
+        }
+
+        @Override
+        protected MetaData getMetaData() {
+            return new MetaData(CATEGORY_STYLUS)
+                    .setTitle(R.string.stylus_enable_compatible_stylus_title);
+        }
+
+        @Override
+        public boolean isSwitchChecked() {
+            return SettingsUtils.isSettingEnabled(
+                    getContext(), SettingsUtils.COMPATIBLE_STYLUS_ENABLE);
+        }
+
+        @Override
+        public boolean onSwitchCheckedChanged(boolean checked) {
+            SettingsUtils.setSettingEnabled(
+                    getContext(), SettingsUtils.COMPATIBLE_STYLUS_ENABLE, checked);
+            return true;
+        }
+
+        @Override
+        public String getSwitchErrorMessage(boolean attemptedChecked) {
+            return null;
+        }
+
+        @Override
+        public String getDynamicSummary() {
+            final Context context = getContext();
+            final boolean enabled = SettingsUtils.isSettingEnabled(
+                    context, SettingsUtils.COMPATIBLE_STYLUS_ENABLE);
+            return context.getString(
                     enabled ? R.string.summary_enabled : R.string.summary_disabled);
         }
-
-        Bundle bundle = new Bundle();
-        bundle.putString(META_DATA_PREFERENCE_SUMMARY, summary);
-        return bundle;
     }
-
-    private Bundle handleIsCheckedCall(String key) {
-        if (!SettingsUtils.isValidSwitchKey(key)) {
-            return null;
-        }
-        boolean isChecked = SettingsUtils.isSettingEnabled(getContext(), key);
-
-        Bundle bundle = new Bundle();
-        bundle.putBoolean(EXTRA_SWITCH_CHECKED_STATE, isChecked);
-        return bundle;
-    }
-
-    private Bundle handleOnCheckedChangedCall(String key, Bundle extras) {
-        if (!SettingsUtils.isValidSwitchKey(key)) {
-            return null;
-        }
-        boolean checked = extras.getBoolean(EXTRA_SWITCH_CHECKED_STATE);
-
-        SettingsUtils.setSettingEnabled(getContext(), key, checked);
-        return new Bundle();
-    }
-
-    /** Returns method and key of the complete uri. */
-    private static String getKeyFromUriStr(String uri) {
-        if (uri == null) {
-            return null;
-        }
-        final List<String> pathSegments = Uri.parse(uri).getPathSegments();
-        if (pathSegments == null || pathSegments.size() < 2) {
-            return null;
-        }
-        return pathSegments.get(1);
-    }
-
-    @Override
-    public boolean onCreate() {
-        return true;
-    }
-
-    @Override
-    public Cursor query(Uri uri, String[] projection, String selection, String[] selectionArgs, String sortOrder) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public String getType(Uri uri) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public Uri insert(Uri uri, ContentValues values) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public int delete(Uri uri, String selection, String[] selectionArgs) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public int update(Uri uri, ContentValues values, String selection, String[] selectionArgs) {
-        throw new UnsupportedOperationException();
-    }
-
 }

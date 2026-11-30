@@ -18,56 +18,6 @@
         android:persistent="true"
         android:enableOnBackInvokedCallback="true">
 
-        <activity
-            android:name=".keyboard.KeyboardSettingsActivity"
-            android:exported="false"
-            android:label="@string/keyboard_title"
-            android:theme="@style/Theme.SubSettingsBase">
-            <intent-filter>
-                <action android:name="com.android.settings.action.IA_SETTINGS" />
-            </intent-filter>
-            <meta-data
-                android:name="com.android.settings.category"
-                android:value="com.android.settings.category.ia.connect" />
-            <meta-data
-                android:name="com.android.settings.switch_uri"
-                android:value="content://org.lineageos.pad_parts.settings" />
-            <meta-data
-                android:name="com.android.settings.summary_uri"
-                android:value="content://org.lineageos.pad_parts.settings" />
-            <meta-data
-                android:name="com.android.settings.keyhint"
-                android:value="keyboard_enable" />
-            <meta-data
-                android:name="com.android.settings.order"
-                android:value="3" />
-        </activity>
-
-        <activity
-            android:name=".stylus.CompatibleStylusSettingsActivity"
-            android:exported="false"
-            android:label="@string/stylus_enable_compatible_stylus_title"
-            android:theme="@style/Theme.SubSettingsBase">
-            <intent-filter>
-                <action android:name="com.android.settings.action.IA_SETTINGS" />
-            </intent-filter>
-            <meta-data
-                android:name="com.android.settings.category"
-                android:value="com.android.settings.category.ia.development" />
-            <meta-data
-                android:name="com.android.settings.switch_uri"
-                android:value="content://org.lineageos.pad_parts.settings" />
-            <meta-data
-                android:name="com.android.settings.summary"
-                android:resource="@string/stylus_enable_compatible_stylus_summary"/>
-            <meta-data
-                android:name="com.android.settings.keyhint"
-                android:value="compatible_stylus_enable" />
-            <meta-data
-                android:name="com.android.settings.profile"
-                android:value="primary_profile_only" />                
-        </activity>
-
         <service android:name=".keyboard.KeyboardService" />
 
         <service android:name=".stylus.StylusService" />
@@ -92,6 +42,13 @@
         <provider
             android:authorities="org.lineageos.pad_parts.settings"
             android:name=".SettingsProvider"
-            android:exported="false" />
+            android:exported="false">
+            <intent-filter>
+                <action android:name="com.android.settings.action.IA_SETTINGS" />
+            </intent-filter>
+            <meta-data
+                android:name="com.android.settings.profile"
+                android:value="primary_profile_only" />
+        </provider>
     </application>
 </manifest>
