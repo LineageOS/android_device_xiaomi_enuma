@@ -8,7 +8,6 @@ package org.lineageos.pad_parts.keyboard;
 import android.content.Context;
 import android.content.Intent;
 import android.os.UserHandle;
-import android.preference.PreferenceManager;
 import android.provider.Settings.Secure;
 import android.util.Log;
 

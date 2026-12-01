@@ -6,13 +6,10 @@
 package org.lineageos.pad_parts.stylus;
 
 import android.app.Service;
-import android.content.Context;
 import android.content.Intent;
 import android.os.IBinder;
 import android.os.UserHandle;
 import android.util.Log;
-
-import org.lineageos.pad_parts.R;
 
 public class StylusService extends Service implements StylusObserver.StylusListener {
 

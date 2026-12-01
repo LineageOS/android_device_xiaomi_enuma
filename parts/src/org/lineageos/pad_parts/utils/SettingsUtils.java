@@ -23,7 +23,6 @@ import android.preference.PreferenceManager;
 import android.util.Log;
 
 import org.lineageos.pad_parts.keyboard.KeyboardUtils;
-import org.lineageos.pad_parts.stylus.StylusUtils;
 
 import static com.android.settingslib.drawer.SwitchesProvider.METHOD_GET_DYNAMIC_SUMMARY;
 // import static com.android.settingslib.drawer.SwitchesProvider.METHOD_IS_CHECKED;

@@ -6,12 +6,9 @@
 package org.lineageos.pad_parts.keyboard;
 
 import android.app.Service;
-import android.content.Context;
 import android.content.Intent;
 import android.os.IBinder;
 import android.util.Log;
-
-import org.lineageos.pad_parts.R;
 
 public class KeyboardService extends Service implements KeyboardObserver.KeyboardListener {
 

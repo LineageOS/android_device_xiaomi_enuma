@@ -13,10 +13,7 @@ import android.content.Context;
 import android.content.Intent;
 import android.os.UserHandle;
 import android.provider.Settings;
-import android.widget.Toast;
 import android.util.Log;
-
-import org.lineageos.pad_parts.R;
 
 public class StylusReceiver extends BroadcastReceiver {
 
