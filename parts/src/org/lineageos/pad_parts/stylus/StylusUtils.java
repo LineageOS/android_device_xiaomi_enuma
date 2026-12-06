@@ -154,7 +154,7 @@ public class StylusUtils {
                 .setPackage(context.getPackageName())
                 .putExtra(StylusReceiver.EXTRA_MAC_ADDRESS, mac);
         PendingIntent pairPendingIntent = PendingIntent.getBroadcast(context, 0,
-                pairIntent, PendingIntent.FLAG_MUTABLE | PendingIntent.FLAG_CANCEL_CURRENT);
+                pairIntent, PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_CANCEL_CURRENT);
 
         Notification notification = new Notification.Builder(context, STYLUS_NOTIFICATION_CHANNEL_ID)
                 .setContentTitle(context.getString(R.string.stylus_name))
