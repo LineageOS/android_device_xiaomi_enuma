@@ -16,8 +16,8 @@ on boot
 # Stylus button bridge (BLE keyboard -> BTN_STYLUS via uinput)
 service stylus-bridge /vendor/bin/stylus-bridge
     class main
-    user root
-    group input
+    user system
+    group input uhid
     disabled
 
 on property:sys.boot_completed=1
