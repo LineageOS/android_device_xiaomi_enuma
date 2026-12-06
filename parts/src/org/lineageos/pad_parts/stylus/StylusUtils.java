@@ -13,7 +13,6 @@ import android.bluetooth.BluetoothAdapter;
 import android.bluetooth.BluetoothDevice;
 import android.content.Context;
 import android.content.Intent;
-import android.os.UserHandle;
 import android.util.Log;
 import android.view.InputDevice;
 
@@ -40,7 +39,7 @@ public class StylusUtils {
 
     public static void startService(Context context) {
         if (DEBUG) Log.d(TAG, "Starting service");
-        context.startServiceAsUser(new Intent(context, StylusService.class), UserHandle.CURRENT);
+        context.startService(new Intent(context, StylusService.class));
     }
 
     /** Starts the stylus service and sends the current setting to the HAL. */

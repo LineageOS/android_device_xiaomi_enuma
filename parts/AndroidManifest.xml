@@ -16,14 +16,24 @@
         android:label="@string/app_name"
         android:name=".PersistentApplication"
         android:persistent="true"
+        android:defaultToDeviceProtectedStorage="true"
+        android:directBootAware="true"
         android:enableOnBackInvokedCallback="true">
 
-        <service android:name=".keyboard.KeyboardService" />
+        <service
+            android:name=".keyboard.KeyboardService"
+            android:directBootAware="true"
+            android:systemUserOnly="true" />
 
-        <service android:name=".stylus.StylusService" />
+        <service
+            android:name=".stylus.StylusService"
+            android:directBootAware="true"
+            android:systemUserOnly="true" />
 
         <receiver
             android:name=".stylus.StylusReceiver"
+            android:directBootAware="true"
+            android:systemUserOnly="true"
             android:exported="false"
             android:permission="android.permission.BLUETOOTH_ADMIN">
             <intent-filter>
