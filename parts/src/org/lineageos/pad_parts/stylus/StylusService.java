@@ -10,7 +10,6 @@ import android.content.Intent;
 import android.os.Handler;
 import android.os.IBinder;
 import android.os.Looper;
-import android.os.UserHandle;
 import android.util.Log;
 
 public class StylusService extends Service implements StylusObserver.StylusListener {
@@ -89,11 +88,10 @@ public class StylusService extends Service implements StylusObserver.StylusListe
         }
 
         Intent receiverIntent = new Intent(StylusReceiver.INTENT_ACTION_STYLUS_VISIBILITY_CHANGED)
-                .addFlags(Intent.FLAG_RECEIVER_REGISTERED_ONLY_BEFORE_BOOT)
                 .setPackage(StylusUtils.RECEIVER_PACKAGE)
                 .putExtra(StylusReceiver.EXTRA_MAC_ADDRESS, mac);
 
-        sendBroadcastAsUser(receiverIntent, UserHandle.CURRENT);
+        sendBroadcast(receiverIntent);
     }
 
 }

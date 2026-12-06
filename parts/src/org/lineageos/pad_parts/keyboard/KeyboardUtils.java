@@ -24,12 +24,12 @@ public class KeyboardUtils {
 
     public static void startService(Context context) {
         if (DEBUG) Log.d(TAG, "Starting service");
-        context.startServiceAsUser(new Intent(context, KeyboardService.class), UserHandle.CURRENT);
+        context.startService(new Intent(context, KeyboardService.class));
     }
 
     protected static void stopService(Context context) {
         if (DEBUG) Log.d(TAG, "Stopping service");
-        context.stopServiceAsUser(new Intent(context, KeyboardService.class), UserHandle.CURRENT);
+        context.stopService(new Intent(context, KeyboardService.class));
     }
 
     public static void checkKeyboardService(Context context) {
