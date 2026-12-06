@@ -21,7 +21,4 @@ service stylus-bridge /vendor/bin/stylus-bridge
     disabled
 
 on property:sys.boot_completed=1
-    # Allow stylus-bridge (group input) to access /dev/uinput
-    chown root input /dev/uinput
-    chmod 0660 /dev/uinput
     start stylus-bridge
