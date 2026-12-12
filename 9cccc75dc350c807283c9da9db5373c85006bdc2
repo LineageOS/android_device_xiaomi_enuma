@@ -16,6 +16,24 @@
       "message": "Please stop using whatever flag from other ROMs or LLM hallucination. We don\u0027t have this flag. Same with the fingerprint flag.\n\nhttps://cs.android.com/search?q\u003dTARGET_SUPPORTS_TELEPHONY\nhttps://cs.android.com/search?q\u003dTARGET_SUPPORTS_FINGERPRINT",
       "revId": "9cccc75dc350c807283c9da9db5373c85006bdc2",
       "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "09462350_b8868e7f",
+        "filename": "device.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 36297
+      },
+      "writtenOn": "2026-12-12T12:25:11Z",
+      "side": 1,
+      "message": "I know. I\u0027m working on finishing it.\nhttps://review.lineageos.org/c/LineageOS/android_device_xiaomi_sm8250-common/+/519545",
+      "parentUuid": "e8ad5c62_88e02d7d",
+      "revId": "9cccc75dc350c807283c9da9db5373c85006bdc2",
+      "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
     }
   ]
 }
