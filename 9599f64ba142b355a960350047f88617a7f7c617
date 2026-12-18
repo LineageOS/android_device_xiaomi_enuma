@@ -118,6 +118,30 @@
       },
       "revId": "9599f64ba142b355a960350047f88617a7f7c617",
       "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "029ab3c6_d54c9627",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 13648
+      },
+      "writtenOn": "2026-12-18T12:46:14Z",
+      "side": 1,
+      "message": "Please be sure not to repeat this error in future commit messages.",
+      "parentUuid": "39c4814c_06807335",
+      "range": {
+        "startLine": 14,
+        "startChar": 19,
+        "endLine": 14,
+        "endChar": 28
+      },
+      "revId": "9599f64ba142b355a960350047f88617a7f7c617",
+      "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
     }
   ]
 }
