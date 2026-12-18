@@ -22,6 +22,30 @@
       },
       "revId": "9599f64ba142b355a960350047f88617a7f7c617",
       "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bed3a060_ec341d04",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 35315
+      },
+      "writtenOn": "2026-12-18T12:33:22Z",
+      "side": 1,
+      "message": "https://github.com/LineageOS/charter/blob/c1d68396a32eca92abfc0d12e5cb4bdd8ba18394/ai-coding-assistants.md?plain\u003d1#L81-L85",
+      "parentUuid": "4cdc3625_1b02fead",
+      "range": {
+        "startLine": 14,
+        "startChar": 19,
+        "endLine": 14,
+        "endChar": 28
+      },
+      "revId": "9599f64ba142b355a960350047f88617a7f7c617",
+      "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
     }
   ]
 }
