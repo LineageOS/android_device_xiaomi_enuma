@@ -46,6 +46,30 @@
       },
       "revId": "9599f64ba142b355a960350047f88617a7f7c617",
       "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd3d026d_2731814e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 35315
+      },
+      "writtenOn": "2026-12-18T12:37:22Z",
+      "side": 1,
+      "message": "https://github.com/LineageOS/android_device_xiaomi_elish/commit/ce42fd54dbfd0dbeb10eeb3df82c1dbf38a7bb1b\nIt looks like that\u0027s how he\u0027s always done it",
+      "parentUuid": "bed3a060_ec341d04",
+      "range": {
+        "startLine": 14,
+        "startChar": 19,
+        "endLine": 14,
+        "endChar": 28
+      },
+      "revId": "9599f64ba142b355a960350047f88617a7f7c617",
+      "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
     }
   ]
 }
