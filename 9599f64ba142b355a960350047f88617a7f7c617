@@ -214,6 +214,30 @@
       },
       "revId": "9599f64ba142b355a960350047f88617a7f7c617",
       "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "63da06e9_69ae8328",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 13648
+      },
+      "writtenOn": "2026-12-18T12:53:27Z",
+      "side": 1,
+      "message": "Charter example is: \"Assisted-by: LLM - ModelName 1.1\"\n\nIn your case it translates to: \"Assisted-by: LLM - DeepSeek V4.1 Flash\"\n\nSimple.",
+      "parentUuid": "f510db1d_28fa66bf",
+      "range": {
+        "startLine": 14,
+        "startChar": 19,
+        "endLine": 14,
+        "endChar": 28
+      },
+      "revId": "9599f64ba142b355a960350047f88617a7f7c617",
+      "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
     }
   ]
 }
