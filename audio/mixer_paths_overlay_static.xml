@@ -281,6 +281,8 @@
     <ctl name="BRH VPBR Config" value="33575688" />
     <ctl name="BRH Noise Gate Config" value="16245" />
     <!-- smart PA end -->
+    <ctl name="COMP1 Switch" value="0" />
+    <ctl name="COMP2 Switch" value="0" />
     <ctl name="HPHL Volume" value="20" />
     <ctl name="HPHR Volume" value="20" />
     <!-- Multimode Voice1 -->
@@ -506,6 +508,7 @@
     </path>
 
     <path name="compress-voip-call speaker">
+        <ctl name="VOIP_EXT_EC MUX" value="TERT_TDM_TX_0" />
         <ctl name="TERT_TDM_RX_0_Voice Mixer Voip" value="1" />
         <ctl name="Voip_Tx Mixer TX_CDC_DMA_TX_3_Voip" value="1" />
         <ctl name="TLL Noise Gate Config" value="51" />
@@ -1170,12 +1173,29 @@
         <ctl name="TERT_TDM_RX_0 Channels" value="Two" />
         <ctl name="TERT_TDM_RX_0 Format" value="S24_LE" />
         <ctl name="TERT_TDM_RX_0 SampleRate" value="KHZ_48" />
+        <ctl name="ASP TX1 Source" value="DSPTX1" />
+        <ctl name="ASP TX2 Source" value="DSPTX1" />
+        <ctl name="DSP RX1 Source" value="ASPRX1" />
+        <ctl name="DSP RX2 Source" value="ASPRX1" />
+        <ctl name="ASPRX1 Slot Position" value="1" />
+        <ctl name="RCV PCM Source" value="None" />
+        <ctl name="PCM Source" value="DSP" />
+        <ctl name="ASPTX Ref" value="Ref" />
     </path>
 
     <path name="speaker-mono-2">
         <ctl name="TERT_TDM_RX_0 Channels" value="Two" />
         <ctl name="TERT_TDM_RX_0 Format" value="S24_LE" />
         <ctl name="TERT_TDM_RX_0 SampleRate" value="KHZ_48" />
+        <ctl name="RCV DSP RX1 Source" value="ASPRX1" />
+        <ctl name="RCV DSP RX2 Source" value="ASPRX2" />
+        <ctl name="RCV ASP TX1 Source" value="DSPTX1" />
+        <ctl name="RCV ASP TX2 Source" value="DSPTX1" />
+        <ctl name="RCV ASPRX1 Slot Position" value="0" />
+        <ctl name="RCV ASPRX2 Slot Position" value="2" />
+        <ctl name="PCM Source" value="None" />
+        <ctl name="RCV PCM Source" value="DSP" />
+        <ctl name="RCV ASPTX Ref" value="Ref" />
     </path>
 
     <path name="speaker-protected">
@@ -1252,6 +1272,18 @@
         <ctl name="TERT_TDM_RX_1 SampleRate" value="KHZ_48" />
         <ctl name="TERT_TDM_RX_1 Channels" value="One" />
         <ctl name="TERT_TDM_RX_1 Format" value="S24_LE" />
+        <ctl name="RCV DSP RX1 Source" value="ASPRX1" />
+        <ctl name="RCV DSP RX2 Source" value="ASPRX2" />
+        <ctl name="RCV ASP TX1 Source" value="DSPTX1" />
+        <ctl name="RCV ASPRX1 Slot Position" value="0" />
+        <ctl name="RCV ASPRX2 Slot Position" value="2" />
+        <ctl name="RCV ASPTX Ref" value="Ref" />
+        <ctl name="RCV PCM Source" value="DSP" />
+        <ctl name="RCV AMP PCM Gain" value="3" />
+        <ctl name="Cirrus SP Usecase Config" value="None" />
+        <ctl name="RCV Fast Use Case Delta File" value="rcv_voice_delta.txt"/>
+        <ctl name="RCV Boost Class-H Tracking Enable" value="0" />
+        <ctl name="RCV Boost Target Voltage" value="50" />
     </path>
 
     <path name="handset-mic">
@@ -1320,6 +1352,8 @@
 
     <path name="voice-headphones">
         <path name="headphones" />
+        <ctl name="COMP1 Switch" value="0" />
+        <ctl name="COMP2 Switch" value="0" />
         <ctl name="HPHL Volume" value="20" />
         <ctl name="HPHR Volume" value="20" />
     </path>
@@ -1342,6 +1376,8 @@
         <ctl name="HPHR Volume" value="20" />
         <ctl name="HPHL_RDAC Switch" value="1" />
         <ctl name="HPHR_RDAC Switch" value="1" />
+        <ctl name="COMP1 Switch" value="0" />
+        <ctl name="COMP2 Switch" value="0" />
     </path>
 
     <path name="hph-lowpower-mode">
