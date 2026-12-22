@@ -8,7 +8,6 @@ package org.lineageos.pad_parts.keyboard;
 import android.content.Context;
 import android.content.Intent;
 import android.os.UserHandle;
-import android.provider.Settings.Secure;
 import android.util.Log;
 
 import org.lineageos.pad_parts.utils.SettingsUtils;
@@ -63,11 +62,6 @@ public class KeyboardUtils {
 
         if (DEBUG) Log.d(TAG, String.format("isKeyboardConnected result: %b", result));
         return result;
-    }
-
-    protected static void setShowImeWithHardKeyboard(Context context, boolean show) {
-        Secure.putIntForUser(context.getContentResolver(), Secure.SHOW_IME_WITH_HARD_KEYBOARD,
-                show ? 1 : 0, UserHandle.USER_CURRENT);
     }
 
 }
