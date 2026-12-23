@@ -1,0 +1,8 @@
+#
+# SPDX-FileCopyrightText: The LineageOS Project
+# SPDX-License-Identifier: Apache-2.0
+#
+
+# Xiaomi Smart Pen BLE keyboards (vendor 0x1915, products 0x4d81 / 0xeaea)
+key 104 STYLUS_BUTTON_SECONDARY
+key 109 STYLUS_BUTTON_PRIMARY
