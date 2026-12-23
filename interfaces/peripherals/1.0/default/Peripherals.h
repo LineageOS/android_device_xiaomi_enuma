@@ -43,9 +43,7 @@ public:
     ~Peripherals();
 
     Return<bool> setStylusCompatible(bool compatible) override;
-    Return<bool> isKeyboardEnabled() override;
     Return<bool> setKeyboardEnable(bool enable) override;
-    Return<bool> isKeyboardConnected() override;
 
 private:
     // Monitor stylus connection changes and update the driver state.
@@ -61,8 +59,6 @@ private:
     bool mStylusConnected = false;
     bool mStylusCompatibleKnown = false;
     std::thread mStylusScanThread;
-
-    bool mKeyboardEnabled;
 };
 
 }  // namespace implementation

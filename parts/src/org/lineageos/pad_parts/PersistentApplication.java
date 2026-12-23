@@ -33,7 +33,7 @@ public class PersistentApplication extends Application {
         super.onCreate();
         if (DEBUG) Log.d(TAG, "PadParts Application onCreate");
 
-        KeyboardUtils.checkKeyboardService(this);
+        KeyboardUtils.applyKeyboardSetting(this);
         StylusUtils.checkStylusService(this);
     }
 }

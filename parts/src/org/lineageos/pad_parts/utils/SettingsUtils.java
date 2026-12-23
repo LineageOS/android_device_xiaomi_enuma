@@ -16,24 +16,17 @@
 
 package org.lineageos.pad_parts.utils;
 
-import android.content.ContentResolver;
 import android.content.Context;
-import android.net.Uri;
 import android.preference.PreferenceManager;
 import android.util.Log;
 
 import org.lineageos.pad_parts.keyboard.KeyboardUtils;
 import org.lineageos.pad_parts.stylus.StylusUtils;
 
-import static com.android.settingslib.drawer.SwitchesProvider.METHOD_GET_DYNAMIC_SUMMARY;
-// import static com.android.settingslib.drawer.SwitchesProvider.METHOD_IS_CHECKED;
-
 public final class SettingsUtils {
 
     private static final boolean DEBUG = true;
     private static final String TAG = "SettingsUtils";
-
-    public static final String AUTHORITY_SETTINGS = "org.lineageos.pad_parts.settings";
 
     public static final String KEYBOARD_ENABLE = "keyboard_enable";
     public static final String COMPATIBLE_STYLUS_ENABLE = "compatible_stylus_enable";
@@ -82,33 +75,12 @@ public final class SettingsUtils {
 
         switch (key) {
             case KEYBOARD_ENABLE:
-                KeyboardUtils.checkKeyboardService(context);
-                return true;
+                return KeyboardUtils.applyKeyboardSetting(context);
             case COMPATIBLE_STYLUS_ENABLE:
                 return StylusUtils.pushStylusCompatible(context);
             default:
                 return false;
         }
-    }
-
-    public static void notifySettingChange(Context context, String key) {
-        if (DEBUG) Log.d(TAG, "notifyChange: " + key);
-        if (context == null || !isValidSwitchKey(key)) {
-            return;
-        }
-
-        ContentResolver resolver = context.getContentResolver();
-        resolver.notifyChange(buildSettingProviderUri(METHOD_GET_DYNAMIC_SUMMARY, key), null);
-        // resolver.notifyChange(buildSettingProviderUri(METHOD_IS_CHECKED, key), null);
-    }
-
-    private static Uri buildSettingProviderUri(String method, String key) {
-        return new Uri.Builder()
-                .scheme(ContentResolver.SCHEME_CONTENT)
-                .authority(AUTHORITY_SETTINGS)
-                .appendPath(method)
-                .appendPath(key)
-                .build();
     }
 
 }

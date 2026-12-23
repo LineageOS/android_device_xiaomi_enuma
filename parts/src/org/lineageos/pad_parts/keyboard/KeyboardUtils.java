@@ -6,8 +6,6 @@
 package org.lineageos.pad_parts.keyboard;
 
 import android.content.Context;
-import android.content.Intent;
-import android.os.UserHandle;
 import android.util.Log;
 
 import org.lineageos.pad_parts.utils.SettingsUtils;
@@ -19,24 +17,11 @@ public class KeyboardUtils {
     private static final String TAG = "KeyboardUtils";
     private static final boolean DEBUG = true;
 
-    protected static final String KEYBOARD_STATUS_PATH = "/sys/devices/platform/soc/soc:xiaomi_keyboard/xiaomi_keyboard_conn_status";
-
-    public static void startService(Context context) {
-        if (DEBUG) Log.d(TAG, "Starting service");
-        context.startServiceAsUser(new Intent(context, KeyboardService.class), UserHandle.CURRENT);
-    }
-
-    protected static void stopService(Context context) {
-        if (DEBUG) Log.d(TAG, "Stopping service");
-        context.stopServiceAsUser(new Intent(context, KeyboardService.class), UserHandle.CURRENT);
-    }
-
-    public static void checkKeyboardService(Context context) {
-        if (SettingsUtils.isSettingEnabled(context, SettingsUtils.KEYBOARD_ENABLE)) {
-            startService(context);
-        } else {
-            stopService(context);
-        }
+    /** Applies the persisted keyboard setting to the HAL. */
+    public static boolean applyKeyboardSetting(Context context) {
+        final boolean enabled = SettingsUtils.isSettingEnabled(
+                context, SettingsUtils.KEYBOARD_ENABLE);
+        return enableKeyboard(enabled);
     }
 
     protected static boolean enableKeyboard(boolean enable) {
@@ -49,18 +34,6 @@ public class KeyboardUtils {
         }
 
         if (DEBUG) Log.d(TAG, String.format("setKeyboardEnable flag: %b, result: %b", enable, result));
-        return result;
-    }
-
-    public static boolean isKeyboardConnected() {
-        boolean result = false;
-        try {
-            result = IPeripherals.getService().isKeyboardConnected();
-        } catch (Exception e) {
-            if (DEBUG) Log.e(TAG, e.toString());
-        }
-
-        if (DEBUG) Log.d(TAG, String.format("isKeyboardConnected result: %b", result));
         return result;
     }
 
