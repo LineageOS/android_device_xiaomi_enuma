@@ -47,17 +47,14 @@ PRODUCT_PACKAGES += \
 
 $(call soong_config_set_bool, xiaomi_enuma_peripherals, stylus_use_old_driver, true)
 
-# Stylus button bridge (BLE keyboard -> BTN_STYLUS via uinput)
+# Stylus keylayout (BLE keyboard -> stylus buttons)
 PRODUCT_PACKAGES += \
-    stylus-bridge
+    Vendor_1915_Product_eaea.kl \
+    Vendor_1915_Product_4d81.kl
 
 # DSP Volume Synchronizer (syncs Android volume to Xiaomi DSP/Dolby)
 PRODUCT_PACKAGES += \
     DSPVolumeSynchronizer
-
-# Rootdir
-PRODUCT_PACKAGES += \
-    init.enuma.rc
 
 # RRO Overlays
 PRODUCT_PACKAGES += \
