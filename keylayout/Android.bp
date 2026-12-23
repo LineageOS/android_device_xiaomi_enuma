@@ -1,0 +1,18 @@
+//
+// SPDX-FileCopyrightText: The LineageOS Project
+// SPDX-License-Identifier: Apache-2.0
+//
+
+// Both pen product IDs share one source keylayout and are installed under
+// their respective Vendor_<vendor>_Product_<product>.kl names.
+prebuilt_usr_keylayout {
+    name: "Vendor_1915_Product_eaea.kl",
+    src: "Xiaomi_Smart_Pen_Keyboard.kl",
+    vendor: true,
+}
+
+prebuilt_usr_keylayout {
+    name: "Vendor_1915_Product_4d81.kl",
+    src: "Xiaomi_Smart_Pen_Keyboard.kl",
+    vendor: true,
+}
