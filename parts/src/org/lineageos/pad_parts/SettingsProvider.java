@@ -26,7 +26,6 @@ import com.android.settingslib.drawer.ProviderSwitch;
 import java.util.ArrayList;
 import java.util.List;
 
-import org.lineageos.pad_parts.keyboard.KeyboardUtils;
 import org.lineageos.pad_parts.utils.SettingsUtils;
 
 public class SettingsProvider extends EntriesProvider {
@@ -45,7 +44,7 @@ public class SettingsProvider extends EntriesProvider {
     }
 
     private final class KeyboardEntry extends EntryController
-            implements ProviderSwitch, DynamicSummary {
+            implements ProviderSwitch {
 
         @Override
         public String getKey() {
@@ -67,31 +66,13 @@ public class SettingsProvider extends EntriesProvider {
 
         @Override
         public boolean onSwitchCheckedChanged(boolean checked) {
-            SettingsUtils.setSettingEnabled(
+            return SettingsUtils.setSettingEnabled(
                     getContext(), SettingsUtils.KEYBOARD_ENABLE, checked);
-            return true;
         }
 
         @Override
         public String getSwitchErrorMessage(boolean attemptedChecked) {
             return null;
-        }
-
-        @Override
-        public String getDynamicSummary() {
-            final Context context = getContext();
-            final boolean enabled = SettingsUtils.isSettingEnabled(
-                    context, SettingsUtils.KEYBOARD_ENABLE);
-
-            if (!enabled) {
-                return context.getString(R.string.summary_disabled);
-            }
-
-            final boolean connected = KeyboardUtils.isKeyboardConnected();
-            return context.getString(
-                    connected
-                            ? R.string.keyboard_connected
-                            : R.string.keyboard_disconnected);
         }
     }
 

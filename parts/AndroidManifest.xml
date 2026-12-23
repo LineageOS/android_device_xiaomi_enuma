@@ -18,8 +18,6 @@
         android:persistent="true"
         android:enableOnBackInvokedCallback="true">
 
-        <service android:name=".keyboard.KeyboardService" />
-
         <service android:name=".stylus.StylusService" />
 
         <receiver

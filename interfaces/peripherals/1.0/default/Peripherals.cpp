@@ -23,7 +23,7 @@ namespace peripherals {
 namespace V1_0 {
 namespace implementation {
 
-Peripherals::Peripherals() : mKeyboardEnabled(false) {
+Peripherals::Peripherals() {
     mStylusScanThread = std::thread([this]() { stylusScanLoop(); });
 }
 
@@ -243,12 +243,6 @@ void Peripherals::interruptibleSleep(int ms) {
     }
 }
 
-Return<bool> Peripherals::isKeyboardEnabled() {
-    LOG(INFO) << "isKeyboardEnabled " << mKeyboardEnabled;
-
-    return mKeyboardEnabled;
-}
-
 Return<bool> Peripherals::setKeyboardEnable(bool enable) {
     // The cache cannot vouch for the hardware after a service restart.
     std::ofstream file(KEYBOARD_STATUS_PATH);
@@ -265,27 +259,7 @@ Return<bool> Peripherals::setKeyboardEnable(bool enable) {
     file.close();
 
     LOG(INFO) << "Keyboard changed " << enable;
-    mKeyboardEnabled = enable;
     return true;
-}
-
-Return<bool> Peripherals::isKeyboardConnected() {
-    std::ifstream file(KEYBOARD_STATUS_PATH);
-    if (!file.is_open()) {
-        LOG(ERROR) << "Failed to open " << KEYBOARD_STATUS_PATH;
-        return false;
-    }
-
-    std::string content;
-    if (!std::getline(file, content)) {
-        LOG(ERROR) << "Failed to read " << KEYBOARD_STATUS_PATH;
-        file.close();
-        return false;
-    }
-    file.close();
-
-    LOG(INFO) << "keyboard state " << content;
-    return content == "1";
 }
 
 }  // namespace implementation
